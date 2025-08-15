@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useReducer, useState } from "react";
 import {
   Text,
   View,
@@ -21,7 +21,7 @@ import { Ticket } from "../../services/Interfaces";
 import { useGetMyUserQuery } from "../../store/api/authApi";
 import { store } from "../../store/root";
 import { HomeParamList } from "../../routes/types";
-import { palette } from "../../theme/colors";
+import { palette, skeletonsColors } from "../../theme/colors";
 import {
   AntDesign,
   FontAwesome5,
@@ -30,7 +30,6 @@ import {
 } from "@expo/vector-icons";
 import { Searchbar } from "react-native-paper";
 import { HomeBaner } from "../../components/atoms/support/HomeBaner";
-import { Skeleton } from "moti/skeleton";
 
 const width = Dimensions.get("window").width;
 const heigth = Dimensions.get("window").height;
@@ -39,6 +38,8 @@ interface Props extends StackScreenProps<HomeParamList, "HomeScreen"> {}
 
 export const HomeScreen = ({ navigation }: Props) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [dark, toggle] = useReducer((s) => !s, true);
+  const colorMode = dark ? "dark" : "light";
 
   // const { data: ticket, isLoading } = useGetAllTicketsQuery();
 
@@ -78,6 +79,7 @@ export const HomeScreen = ({ navigation }: Props) => {
         showsVerticalScrollIndicator={false}
       >
         <HomeBaner isHome={true} />
+
         <View
           style={{
             marginTop: heigth * 0.15,
@@ -121,6 +123,7 @@ export const HomeScreen = ({ navigation }: Props) => {
             >
               Text your doubts
             </Text>
+
             <Searchbar
               placeholder="Search"
               onChangeText={setSearchQuery}
@@ -133,7 +136,7 @@ export const HomeScreen = ({ navigation }: Props) => {
               }}
             />
           </View>
-          <Skeleton />
+
           <Text
             style={{
               fontFamily: "Poppins-Medium",
@@ -144,6 +147,7 @@ export const HomeScreen = ({ navigation }: Props) => {
           >
             Popular services
           </Text>
+
           <View style={styles.container}>
             <View style={{}}>
               <Image

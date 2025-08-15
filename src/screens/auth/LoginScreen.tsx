@@ -22,12 +22,13 @@ import Toast from "react-native-toast-message";
 import { useForm } from "react-hook-form";
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
-import { palette } from "../../theme/colors";
+import { palette, skeletonsColors } from "../../theme/colors";
 import TextInputController from "../../components/atoms/formControls/TextInputController";
 import { validateEmail } from "../../utils/validation";
 import { loginStyles } from "../../theme/loginTheme";
 import { useLoginMutation } from "../../store/api/authApi";
 import { AuthenticationParamList } from "../../routes/types";
+import { Skeleton } from "moti/skeleton";
 
 //import { AuthContext } from '../../Redux/authContext'
 
@@ -180,7 +181,7 @@ export const LoginScreen = ({ navigation }: Props) => {
                 ¿Olvidó su contraseña?
               </Text>
             </TouchableOpacity>
-
+            <Skeleton width={50} height={50} colors={skeletonsColors} />
             <Button
               style={[stylesRegister.btnLogIn]}
               mode="contained"

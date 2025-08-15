@@ -8,8 +8,8 @@ import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { ServiceCard } from "../../components/atoms/support/ServiceCard";
 import { HomeBaner } from "../../components/atoms/support/HomeBaner";
 import { useGetAllProductsQuery } from "../../store/api/productsApi";
-import ProductsSkeleton from "../../components/atoms/skeletons/ProductsSkeleton";
 import { Skeleton } from "moti/skeleton";
+import ProductsSkeleton from "../../components/atoms/skeletons/ProductsSkeleton";
 
 const width = Dimensions.get("window").width;
 const heigth = Dimensions.get("window").height;
@@ -21,7 +21,7 @@ export const ProductsScreen = ({ navigation }: Props) => {
   return (
     <View>
       <FocusAwareStatusBar
-        barStyle={"dark-content"}
+        barStyle={"light-content"}
         backgroundColor={palette.primary}
         translucent={false}
       />
@@ -39,6 +39,7 @@ export const ProductsScreen = ({ navigation }: Props) => {
       >
         Your Job Is To Dream, Ours Is To Make Your Dream Come True
       </Text>
+
       <Text
         style={{
           fontFamily: "Poppins-Bold",
